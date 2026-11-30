@@ -22,7 +22,7 @@ properties:
   label:
     type: string
     nullable: true
-    description: The question as shown on the form. Falls back to `key_name` when blank.
+    description: The question as shown on the form. Can be null or blank; show `key_name` instead when it is.
   description:
     type: string
     nullable: true
@@ -36,7 +36,6 @@ properties:
       - select_input
   configuration:
     type: object
-    nullable: true
     description: Holds the choices of a `select_input` definition.
     properties:
       options:
@@ -46,4 +45,5 @@ properties:
 required:
   - id
   - key_name
+  - label
   - active

@@ -4764,18 +4764,23 @@ paths:
                 $ref: ./models/ErrorsList.v1.yaml
           description: ""
       operationId: getFlexFields
+      security:
+        - TractionGuestAuth:
+            - all
+            - "flex_field:*"
+            - "flex_field:read"
       description: "Gets a list of [FlexField] entities, ordered by `sequence`. Empty unless the account has custom fields enabled and the user is an admin or may create invites. For a location's invite form, filter with `flex_entity_types=DeviceConfiguration` and `flex_entity_ids=<location id>`."
       parameters:
         - schema:
             type: string
           in: query
           name: flex_entity_types
-          description: "Comma-separated entity types to filter by: `DeviceConfiguration` (a location's invite form) or `ActivityPreference`."
+          description: "The entity type to filter by: `DeviceConfiguration` (a location's invite form) or `ActivityPreference`. Takes one value; the server does not split a comma-separated list."
         - schema:
-            type: string
+            type: integer
           in: query
           name: flex_entity_ids
-          description: Comma-separated IDs of the entities to filter by.
+          description: The ID of the entity to filter by. Takes one value; the server does not split a comma-separated list.
         - schema:
             type: integer
             minimum: 1

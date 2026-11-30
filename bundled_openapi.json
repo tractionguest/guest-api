@@ -12151,7 +12151,7 @@
                               "label": {
                                 "type": "string",
                                 "nullable": true,
-                                "description": "The question as shown on the form. Falls back to `key_name` when blank."
+                                "description": "The question as shown on the form. Can be null or blank; show `key_name` instead when it is."
                               },
                               "description": {
                                 "type": "string",
@@ -12170,7 +12170,6 @@
                               },
                               "configuration": {
                                 "type": "object",
-                                "nullable": true,
                                 "description": "Holds the choices of a `select_input` definition.",
                                 "properties": {
                                   "options": {
@@ -12185,6 +12184,7 @@
                             "required": [
                               "id",
                               "key_name",
+                              "label",
                               "active"
                             ]
                           }
@@ -12264,6 +12264,15 @@
           }
         },
         "operationId": "getFlexFields",
+        "security": [
+          {
+            "TractionGuestAuth": [
+              "all",
+              "flex_field:*",
+              "flex_field:read"
+            ]
+          }
+        ],
         "description": "Gets a list of [FlexField] entities, ordered by `sequence`. Empty unless the account has custom fields enabled and the user is an admin or may create invites. For a location's invite form, filter with `flex_entity_types=DeviceConfiguration` and `flex_entity_ids=<location id>`.",
         "parameters": [
           {
@@ -12272,15 +12281,15 @@
             },
             "in": "query",
             "name": "flex_entity_types",
-            "description": "Comma-separated entity types to filter by: `DeviceConfiguration` (a location's invite form) or `ActivityPreference`."
+            "description": "The entity type to filter by: `DeviceConfiguration` (a location's invite form) or `ActivityPreference`. Takes one value; the server does not split a comma-separated list."
           },
           {
             "schema": {
-              "type": "string"
+              "type": "integer"
             },
             "in": "query",
             "name": "flex_entity_ids",
-            "description": "Comma-separated IDs of the entities to filter by."
+            "description": "The ID of the entity to filter by. Takes one value; the server does not split a comma-separated list."
           },
           {
             "schema": {

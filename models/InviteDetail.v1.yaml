@@ -37,6 +37,11 @@ x-examples:
       - format: string
         field_name: some text
         field_value: some text
+    flex_values:
+      - id: 1
+        flex_definition_id: 10
+        raw_value: Truck
+        label: Vehicle type
     notification_triggers:
       - offset_direction: BEFORE
         offset_amount: 77
@@ -142,6 +147,11 @@ properties:
     type: array
     items:
       $ref: ./CustomField.v1.yaml
+  flex_values:
+    type: array
+    description: The invite's answers to its location's custom fields (FlexFields).
+    items:
+      $ref: ./FlexValue.v1.yaml
   watchlist_colour:
     enum:
       - RED

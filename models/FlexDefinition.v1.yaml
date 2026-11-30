@@ -1,0 +1,49 @@
+title: FlexDefinition
+type: object
+description: A custom question an admin defines for the account. A FlexField places it on a location's invite form.
+x-examples:
+  default:
+    id: 10
+    key_name: vehicle_type
+    label: Vehicle type
+    description: null
+    active: true
+    field_type: select_input
+    configuration:
+      options:
+        - Car
+        - Truck
+properties:
+  id:
+    type: integer
+  key_name:
+    type: string
+    description: The unique name of the definition within the account.
+  label:
+    type: string
+    nullable: true
+    description: The question as shown on the form. Falls back to `key_name` when blank.
+  description:
+    type: string
+    nullable: true
+  active:
+    type: boolean
+  field_type:
+    type: string
+    description: "`text_input` takes free text; `select_input` takes one of `configuration.options`."
+    enum:
+      - text_input
+      - select_input
+  configuration:
+    type: object
+    nullable: true
+    description: Holds the choices of a `select_input` definition.
+    properties:
+      options:
+        type: array
+        items:
+          type: string
+required:
+  - id
+  - key_name
+  - active

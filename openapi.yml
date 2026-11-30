@@ -1,7 +1,7 @@
 openapi: 3.0.2
 info:
   title: Sign In Solutions VMS API
-  version: 0.24.0
+  version: 0.25.0
   x-logo:
     url: "https://signinenterprise.com/wp-content/uploads/tg-logo-light@2.png"
     backgroundColor: "#FFFFFF"
@@ -4714,6 +4714,82 @@ paths:
           description: ""
       operationId: getParkingLotAvailableStalls
       description: "Gets a list of [ParkingLotAvailableStalls] entities."
+  /flex_fields:
+    get:
+      summary: Get flex fields
+      tags:
+        - FlexFields
+      responses:
+        "200":
+          description: OK
+          headers: {}
+          content:
+            application/json:
+              schema:
+                $ref: ./models/PaginatedFlexFieldsList.v1.yaml
+              examples:
+                example:
+                  value:
+                    flex_fields:
+                      - id: 3
+                        flex_entity_type: DeviceConfiguration
+                        flex_entity_id: 10
+                        sequence: 1
+                        required: true
+                        required_condition: null
+                        hidden: false
+                        allowed_options: null
+                        required_by_rule: false
+                        flex_definition:
+                          id: 10
+                          key_name: vehicle_type
+                          label: Vehicle type
+                          description: null
+                          active: true
+                          field_type: select_input
+                          configuration:
+                            options:
+                              - Car
+                              - Truck
+                    pagination:
+                      total_records: 1
+                      current_offset: 0
+                      next_offset: null
+                      last_id: null
+                      limit: 50
+        4XX:
+          content:
+            application/json:
+              schema:
+                $ref: ./models/ErrorsList.v1.yaml
+          description: ""
+      operationId: getFlexFields
+      description: "Gets a list of [FlexField] entities, ordered by `sequence`. Empty unless the account has custom fields enabled and the user is an admin or may create invites. For a location's invite form, filter with `flex_entity_types=DeviceConfiguration` and `flex_entity_ids=<location id>`."
+      parameters:
+        - schema:
+            type: string
+          in: query
+          name: flex_entity_types
+          description: "Comma-separated entity types to filter by: `DeviceConfiguration` (a location's invite form) or `ActivityPreference`."
+        - schema:
+            type: string
+          in: query
+          name: flex_entity_ids
+          description: Comma-separated IDs of the entities to filter by.
+        - schema:
+            type: integer
+            minimum: 1
+            default: 50
+          in: query
+          name: limit
+          description: "Limits the results to a specified number, defaults to 50"
+        - schema:
+            type: integer
+            minimum: 0
+            default: 0
+          in: query
+          name: offset
+          description: "Offsets the results to a specified number, defaults to 0"
 components:
   parameters:
     idempotencyKey:
@@ -4783,5 +4859,7 @@ tags:
     description: All endpoints related to Batch-type actions.
   - name: GroupVisits
     description: All endpoints related to Group Visits (Appointments).
+  - name: FlexFields
+    description: All endpoints related to FlexFields, the custom fields placed on a location's forms.
   - name: ScreeningProviders
     description: All endpoints related to the external watchlist screening providers connected to an account

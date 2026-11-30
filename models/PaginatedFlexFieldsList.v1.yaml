@@ -1,0 +1,12 @@
+title: PaginatedFlexFieldsList
+type: object
+properties:
+  flex_fields:
+    type: array
+    items:
+      $ref: ./FlexField.v1.yaml
+  pagination:
+    $ref: ./Pagination.v1.yaml
+required:
+  - flex_fields
+  - pagination

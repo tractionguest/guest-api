@@ -1,0 +1,67 @@
+title: FlexField
+type: object
+description: A FlexDefinition placed on an entity's form, such as a location's invite form (flex_entity_type `DeviceConfiguration`).
+x-examples:
+  default:
+    id: 3
+    flex_entity_type: DeviceConfiguration
+    flex_entity_id: 10
+    sequence: 1
+    required: true
+    required_condition: null
+    hidden: false
+    allowed_options: null
+    required_by_rule: false
+    flex_definition:
+      id: 10
+      key_name: vehicle_type
+      label: Vehicle type
+      description: null
+      active: true
+      field_type: select_input
+      configuration:
+        options:
+          - Car
+          - Truck
+properties:
+  id:
+    type: integer
+  flex_entity_type:
+    type: string
+    enum:
+      - DeviceConfiguration
+      - ActivityPreference
+  flex_entity_id:
+    type: integer
+  sequence:
+    type: integer
+    description: The field's position on the form, ascending.
+  required:
+    type: boolean
+    description: Whether the location requires an answer.
+  required_condition:
+    type: string
+    nullable: true
+    description: "Makes the field required only while the condition is true, e.g. `flexFields['vehicle_type'] == 'Truck'`. Conditions are joined with `&&` or `||`. Not evaluated by the server."
+  hidden:
+    type: boolean
+    description: A hidden field shows only while its `required_condition` is true; with no condition it never shows.
+  allowed_options:
+    type: array
+    nullable: true
+    description: The options the current user may choose under their Audience Rules. Null allows every option.
+    items:
+      type: string
+  required_by_rule:
+    type: boolean
+    description: Whether an Audience Rule requires the current user to answer, on top of `required`.
+  flex_definition:
+    $ref: ./FlexDefinition.v1.yaml
+required:
+  - id
+  - flex_entity_type
+  - flex_entity_id
+  - sequence
+  - required
+  - allowed_options
+  - required_by_rule

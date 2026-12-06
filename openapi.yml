@@ -3960,7 +3960,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./models/Location.v1.yaml
+                $ref: ./models/LocationDetail.v1.yaml
               examples:
                 default:
                   value:

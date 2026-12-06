@@ -50,6 +50,22 @@ properties:
     type: string
     nullable: true
     description: ' IANA timezone designations'
+  external_id:
+    type: string
+    nullable: true
+    description: The location's Salesforce ID
+  docs_as_images:
+    type: boolean
+    description: Whether the location's documents render as images
+  transunion_device_check_enabled:
+    type: boolean
+    description: Whether TransUnion device checks run at the location
+  encrypted_storage_enabled:
+    type: boolean
+    description: Whether guest registration keeps in-progress data in encrypted browser storage
+  leave_and_timeout_enabled:
+    type: boolean
+    description: Whether guest registration offers "Leave without saving" and the walk-away timeout
   additional_fields:
     $ref: ./LocationAdditionalFields.v1.yaml
 required:

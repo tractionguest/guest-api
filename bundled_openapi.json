@@ -2,7 +2,7 @@
   "openapi": "3.0.2",
   "info": {
     "title": "Sign In Solutions VMS API",
-    "version": "0.24.0",
+    "version": "0.25.0",
     "x-logo": {
       "url": "https://signinenterprise.com/wp-content/uploads/tg-logo-light@2.png",
       "backgroundColor": "#FFFFFF",
@@ -5894,6 +5894,14 @@
                           "field_value": "some text"
                         }
                       ],
+                      "flex_values": [
+                        {
+                          "id": 1,
+                          "flex_definition_id": 10,
+                          "raw_value": "Truck",
+                          "label": "Vehicle type"
+                        }
+                      ],
                       "notification_triggers": [
                         {
                           "offset_direction": "BEFORE",
@@ -6478,6 +6486,13 @@
                       "type": "array",
                       "items": {
                         "$ref": "#/paths/~1invites~1%7Binvite_id%7D/put/requestBody/content/application~1json/schema/properties/custom_fields/items"
+                      }
+                    },
+                    "flex_values": {
+                      "type": "array",
+                      "description": "The invite's answers to its location's custom fields (FlexFields).",
+                      "items": {
+                        "$ref": "#/paths/~1invites~1%7Binvite_id%7D/put/requestBody/content/application~1json/schema/properties/flex_values/items"
                       }
                     },
                     "watchlist_colour": {
@@ -12012,6 +12027,292 @@
         "operationId": "getParkingLotAvailableStalls",
         "description": "Gets a list of [ParkingLotAvailableStalls] entities."
       }
+    },
+    "/flex_fields": {
+      "get": {
+        "summary": "Get flex fields",
+        "tags": [
+          "FlexFields"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "PaginatedFlexFieldsList",
+                  "type": "object",
+                  "properties": {
+                    "flex_fields": {
+                      "type": "array",
+                      "items": {
+                        "title": "FlexField",
+                        "type": "object",
+                        "description": "A FlexDefinition placed on an entity's form, such as a location's invite form (flex_entity_type `DeviceConfiguration`).",
+                        "x-examples": {
+                          "default": {
+                            "id": 3,
+                            "flex_entity_type": "DeviceConfiguration",
+                            "flex_entity_id": 10,
+                            "sequence": 1,
+                            "required": true,
+                            "required_condition": null,
+                            "hidden": false,
+                            "allowed_options": null,
+                            "required_by_rule": false,
+                            "flex_definition": {
+                              "id": 10,
+                              "key_name": "vehicle_type",
+                              "label": "Vehicle type",
+                              "description": null,
+                              "active": true,
+                              "field_type": "select_input",
+                              "configuration": {
+                                "options": [
+                                  "Car",
+                                  "Truck"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "flex_entity_type": {
+                            "type": "string",
+                            "enum": [
+                              "DeviceConfiguration",
+                              "ActivityPreference"
+                            ]
+                          },
+                          "flex_entity_id": {
+                            "type": "integer"
+                          },
+                          "sequence": {
+                            "type": "integer",
+                            "description": "The field's position on the form, ascending."
+                          },
+                          "required": {
+                            "type": "boolean",
+                            "description": "Whether the location requires an answer."
+                          },
+                          "required_condition": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Makes the field required only while the condition is true, e.g. `flexFields['vehicle_type'] == 'Truck'`. Conditions are joined with `&&` or `||`. Not evaluated by the server."
+                          },
+                          "hidden": {
+                            "type": "boolean",
+                            "description": "A hidden field shows only while its `required_condition` is true; with no condition it never shows."
+                          },
+                          "allowed_options": {
+                            "type": "array",
+                            "nullable": true,
+                            "description": "The options the current user may choose under their Audience Rules. Null allows every option.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "required_by_rule": {
+                            "type": "boolean",
+                            "description": "Whether an Audience Rule requires the current user to answer, on top of `required`."
+                          },
+                          "flex_definition": {
+                            "title": "FlexDefinition",
+                            "type": "object",
+                            "description": "A custom question an admin defines for the account. A FlexField places it on a location's invite form.",
+                            "x-examples": {
+                              "default": {
+                                "id": 10,
+                                "key_name": "vehicle_type",
+                                "label": "Vehicle type",
+                                "description": null,
+                                "active": true,
+                                "field_type": "select_input",
+                                "configuration": {
+                                  "options": [
+                                    "Car",
+                                    "Truck"
+                                  ]
+                                }
+                              }
+                            },
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "key_name": {
+                                "type": "string",
+                                "description": "The unique name of the definition within the account."
+                              },
+                              "label": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "The question as shown on the form. Can be null or blank; show `key_name` instead when it is."
+                              },
+                              "description": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "active": {
+                                "type": "boolean"
+                              },
+                              "field_type": {
+                                "type": "string",
+                                "description": "`text_input` takes free text; `select_input` takes one of `configuration.options`.",
+                                "enum": [
+                                  "text_input",
+                                  "select_input"
+                                ]
+                              },
+                              "configuration": {
+                                "type": "object",
+                                "description": "Holds the choices of a `select_input` definition.",
+                                "properties": {
+                                  "options": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "key_name",
+                              "label",
+                              "active"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "flex_entity_type",
+                          "flex_entity_id",
+                          "sequence",
+                          "required",
+                          "allowed_options",
+                          "required_by_rule"
+                        ]
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/paths/~1hosts/get/responses/200/content/application~1json/schema/properties/pagination"
+                    }
+                  },
+                  "required": [
+                    "flex_fields",
+                    "pagination"
+                  ]
+                },
+                "examples": {
+                  "example": {
+                    "value": {
+                      "flex_fields": [
+                        {
+                          "id": 3,
+                          "flex_entity_type": "DeviceConfiguration",
+                          "flex_entity_id": 10,
+                          "sequence": 1,
+                          "required": true,
+                          "required_condition": null,
+                          "hidden": false,
+                          "allowed_options": null,
+                          "required_by_rule": false,
+                          "flex_definition": {
+                            "id": 10,
+                            "key_name": "vehicle_type",
+                            "label": "Vehicle type",
+                            "description": null,
+                            "active": true,
+                            "field_type": "select_input",
+                            "configuration": {
+                              "options": [
+                                "Car",
+                                "Truck"
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "pagination": {
+                        "total_records": 1,
+                        "current_offset": 0,
+                        "next_offset": null,
+                        "last_id": null,
+                        "limit": 50
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/paths/~1hosts/get/responses/400/content/application~1json/schema"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "operationId": "getFlexFields",
+        "security": [
+          {
+            "TractionGuestAuth": [
+              "all",
+              "flex_field:*",
+              "flex_field:read"
+            ]
+          }
+        ],
+        "description": "Gets a list of [FlexField] entities, ordered by `sequence`. Empty unless the account has custom fields enabled and the user is an admin or may create invites. For a location's invite form, filter with `flex_entity_types=DeviceConfiguration` and `flex_entity_ids=<location id>`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "flex_entity_types",
+            "description": "The entity type to filter by: `DeviceConfiguration` (a location's invite form) or `ActivityPreference`. Takes one value; the server does not split a comma-separated list."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "in": "query",
+            "name": "flex_entity_ids",
+            "description": "The ID of the entity to filter by. Takes one value; the server does not split a comma-separated list."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 50
+            },
+            "in": "query",
+            "name": "limit",
+            "description": "Limits the results to a specified number, defaults to 50"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "in": "query",
+            "name": "offset",
+            "description": "Offsets the results to a specified number, defaults to 0"
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -12120,6 +12421,10 @@
     {
       "name": "GroupVisits",
       "description": "All endpoints related to Group Visits (Appointments)."
+    },
+    {
+      "name": "FlexFields",
+      "description": "All endpoints related to FlexFields, the custom fields placed on a location's forms."
     },
     {
       "name": "ScreeningProviders",

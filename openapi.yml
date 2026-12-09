@@ -872,9 +872,67 @@ paths:
                       - id: 28
                         name: Default
                         max_capacity: 40
+                        additional_fields:
+                          company:
+                            order: 0
+                            enabled: true
+                            required: true
+                          country:
+                            order: null
+                            enabled: false
+                            required: false
+                          mobile_number:
+                            order: 1
+                            enabled: true
+                            required: false
+                          invite_note:
+                            order: null
+                            enabled: false
+                            required: false
+                          watchlist_colour:
+                            order: null
+                            enabled: false
+                            required: false
+                          license_plate:
+                            order: null
+                            enabled: false
+                            required: false
+                          assigned_stall:
+                            order: null
+                            enabled: false
+                            required: false
                       - id: 97
                         name: Rogers Arena
                         max_capacity: 45
+                        additional_fields:
+                          company:
+                            order: 0
+                            enabled: true
+                            required: true
+                          country:
+                            order: null
+                            enabled: false
+                            required: false
+                          mobile_number:
+                            order: 1
+                            enabled: true
+                            required: false
+                          invite_note:
+                            order: null
+                            enabled: false
+                            required: false
+                          watchlist_colour:
+                            order: null
+                            enabled: false
+                            required: false
+                          license_plate:
+                            order: null
+                            enabled: false
+                            required: false
+                          assigned_stall:
+                            order: null
+                            enabled: false
+                            required: false
           description: Successful response - returns an array of `Location` entities.
         "400":
           content:
@@ -3960,7 +4018,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ./models/Location.v1.yaml
+                $ref: ./models/LocationDetail.v1.yaml
               examples:
                 default:
                   value:
@@ -3968,6 +4026,35 @@ paths:
                     name: Default
                     max_capacity: 30
                     timezone: America/Vancouver
+                    additional_fields:
+                      company:
+                        order: 0
+                        enabled: true
+                        required: true
+                      country:
+                        order: null
+                        enabled: false
+                        required: false
+                      mobile_number:
+                        order: 1
+                        enabled: true
+                        required: false
+                      invite_note:
+                        order: null
+                        enabled: false
+                        required: false
+                      watchlist_colour:
+                        order: null
+                        enabled: false
+                        required: false
+                      license_plate:
+                        order: null
+                        enabled: false
+                        required: false
+                      assigned_stall:
+                        order: null
+                        enabled: false
+                        required: false
         "400":
           description: A generic error
           content:

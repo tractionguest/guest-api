@@ -2005,12 +2005,86 @@
                         {
                           "id": 28,
                           "name": "Default",
-                          "max_capacity": 40
+                          "max_capacity": 40,
+                          "additional_fields": {
+                            "company": {
+                              "order": 0,
+                              "enabled": true,
+                              "required": true
+                            },
+                            "country": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "mobile_number": {
+                              "order": 1,
+                              "enabled": true,
+                              "required": false
+                            },
+                            "invite_note": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "watchlist_colour": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "license_plate": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "assigned_stall": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            }
+                          }
                         },
                         {
                           "id": 97,
                           "name": "Rogers Arena",
-                          "max_capacity": 45
+                          "max_capacity": 45,
+                          "additional_fields": {
+                            "company": {
+                              "order": 0,
+                              "enabled": true,
+                              "required": true
+                            },
+                            "country": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "mobile_number": {
+                              "order": 1,
+                              "enabled": true,
+                              "required": false
+                            },
+                            "invite_note": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "watchlist_colour": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "license_plate": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            },
+                            "assigned_stall": {
+                              "order": null,
+                              "enabled": false,
+                              "required": false
+                            }
+                          }
                         }
                       ]
                     }
@@ -6506,7 +6580,7 @@
                       "type": "string"
                     },
                     "location": {
-                      "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema"
+                      "$ref": "#/paths/~1packages/post/responses/200/content/application~1json/schema/properties/location"
                     },
                     "hosts": {
                       "type": "array",
@@ -9440,7 +9514,7 @@
                           "nullable": true
                         },
                         "location": {
-                          "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema"
+                          "$ref": "#/paths/~1packages/post/responses/200/content/application~1json/schema/properties/location"
                         },
                         "start_date": {
                           "format": "date-time",
@@ -10267,15 +10341,52 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "title": "Location",
-                  "description": "The root of the Location type's schema.",
+                  "title": "LocationDetail",
+                  "description": "A Location with the settings that apply when inviting a guest to it.",
                   "type": "object",
                   "x-examples": {
                     "default": {
                       "id": 1,
                       "name": "Default",
                       "max_capacity": 30,
-                      "timezone": "America/Vancouver"
+                      "timezone": "America/Vancouver",
+                      "additional_fields": {
+                        "company": {
+                          "order": 0,
+                          "enabled": true,
+                          "required": true
+                        },
+                        "country": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "mobile_number": {
+                          "order": 1,
+                          "enabled": true,
+                          "required": false
+                        },
+                        "invite_note": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "watchlist_colour": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "license_plate": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "assigned_stall": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        }
+                      }
                     }
                   },
                   "properties": {
@@ -10295,11 +10406,91 @@
                       "type": "string",
                       "nullable": true,
                       "description": " IANA timezone designations"
+                    },
+                    "external_id": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "The location's Salesforce ID"
+                    },
+                    "docs_as_images": {
+                      "type": "boolean",
+                      "description": "Whether the location's documents render as images"
+                    },
+                    "transunion_device_check_enabled": {
+                      "type": "boolean",
+                      "description": "Whether TransUnion device checks run at the location"
+                    },
+                    "encrypted_storage_enabled": {
+                      "type": "boolean",
+                      "description": "Whether guest registration keeps in-progress data in encrypted browser storage"
+                    },
+                    "leave_and_timeout_enabled": {
+                      "type": "boolean",
+                      "description": "Whether guest registration offers \"Leave without saving\" and the walk-away timeout"
+                    },
+                    "additional_fields": {
+                      "title": "LocationAdditionalFields",
+                      "description": "The optional guest fields a Location shows on its invite form. A Location without saved preferences returns every field with `enabled: false` and `required: false`.",
+                      "type": "object",
+                      "properties": {
+                        "company": {
+                          "title": "LocationAdditionalField",
+                          "type": "object",
+                          "properties": {
+                            "order": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Position of the field on the invite form"
+                            },
+                            "enabled": {
+                              "type": "boolean",
+                              "description": "Whether the invite form shows the field"
+                            },
+                            "required": {
+                              "type": "boolean",
+                              "description": "Whether an invite must fill in the field"
+                            }
+                          },
+                          "required": [
+                            "order",
+                            "enabled",
+                            "required"
+                          ]
+                        },
+                        "country": {
+                          "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema/properties/additional_fields/properties/company"
+                        },
+                        "mobile_number": {
+                          "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema/properties/additional_fields/properties/company"
+                        },
+                        "invite_note": {
+                          "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema/properties/additional_fields/properties/company"
+                        },
+                        "watchlist_colour": {
+                          "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema/properties/additional_fields/properties/company"
+                        },
+                        "license_plate": {
+                          "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema/properties/additional_fields/properties/company"
+                        },
+                        "assigned_stall": {
+                          "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema/properties/additional_fields/properties/company"
+                        }
+                      },
+                      "required": [
+                        "company",
+                        "country",
+                        "mobile_number",
+                        "invite_note",
+                        "watchlist_colour",
+                        "license_plate",
+                        "assigned_stall"
+                      ]
                     }
                   },
                   "required": [
                     "id",
-                    "name"
+                    "name",
+                    "additional_fields"
                   ]
                 },
                 "examples": {
@@ -10308,7 +10499,44 @@
                       "id": 1,
                       "name": "Default",
                       "max_capacity": 30,
-                      "timezone": "America/Vancouver"
+                      "timezone": "America/Vancouver",
+                      "additional_fields": {
+                        "company": {
+                          "order": 0,
+                          "enabled": true,
+                          "required": true
+                        },
+                        "country": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "mobile_number": {
+                          "order": 1,
+                          "enabled": true,
+                          "required": false
+                        },
+                        "invite_note": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "watchlist_colour": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "license_plate": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        },
+                        "assigned_stall": {
+                          "order": null,
+                          "enabled": false,
+                          "required": false
+                        }
+                      }
                     }
                   }
                 }
@@ -10628,7 +10856,40 @@
                       ]
                     },
                     "location": {
-                      "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema"
+                      "title": "Location",
+                      "description": "The root of the Location type's schema.",
+                      "type": "object",
+                      "x-examples": {
+                        "default": {
+                          "id": 1,
+                          "name": "Default",
+                          "max_capacity": 30,
+                          "timezone": "America/Vancouver"
+                        }
+                      },
+                      "properties": {
+                        "id": {
+                          "format": "int32",
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "max_capacity": {
+                          "type": "integer",
+                          "nullable": true,
+                          "description": "Maximum capacity of a location"
+                        },
+                        "timezone": {
+                          "type": "string",
+                          "nullable": true,
+                          "description": " IANA timezone designations"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ]
                     },
                     "package_state": {
                       "type": "string",
@@ -11047,7 +11308,7 @@
                       "type": "integer"
                     },
                     "location": {
-                      "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema"
+                      "$ref": "#/paths/~1packages/post/responses/200/content/application~1json/schema/properties/location"
                     },
                     "hosts": {
                       "type": "array",
@@ -11608,7 +11869,7 @@
                           "locations": {
                             "type": "array",
                             "items": {
-                              "$ref": "#/paths/~1locations~1%7Blocation_id%7D/get/responses/200/content/application~1json/schema"
+                              "$ref": "#/paths/~1packages/post/responses/200/content/application~1json/schema/properties/location"
                             },
                             "description": "The locations that the parking lot has been assigned to."
                           }

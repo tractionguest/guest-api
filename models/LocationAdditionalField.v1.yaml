@@ -1,0 +1,17 @@
+title: LocationAdditionalField
+type: object
+properties:
+  order:
+    type: integer
+    nullable: true
+    description: Position of the field on the invite form
+  enabled:
+    type: boolean
+    description: Whether the invite form shows the field
+  required:
+    type: boolean
+    description: Whether an invite must fill in the field
+required:
+  - order
+  - enabled
+  - required

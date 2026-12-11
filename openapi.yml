@@ -1,19 +1,17 @@
 openapi: 3.0.2
 info:
   title: Sign In Solutions VMS API
-  version: 0.24.0
+  version: 0.24.1
   x-logo:
     url: "https://signinenterprise.com/wp-content/uploads/tg-logo-light@2.png"
     backgroundColor: "#FFFFFF"
     altText: Sign In Solutions
     href: "https://signinsolutions.com/signinenterprise"
   description: |
-    The Traction Guest API is currently under limited release to select customers as we gather and iterate on feedback.
-
     # Getting Started
-    If you are interested in getting early access to the API, please send us an email to [support@tractionguest.com](mailto:support@tractionguest.com).
+    To use the API, you'll need an API token from your Sign In Solutions account. Follow [How do I generate an API token for a 3rd party integration?](https://help.signinsolutions.com/vms/en/articles/10578260-how-do-i-generate-an-api-token-for-a-3rd-party-integration) to create one.
 
-    We will also add you to our Slack channel where you can ask questions and get further help.
+    If you have questions, contact [support@signinsolutions.com](mailto:support@signinsolutions.com).
 
     # Terms and Conditions
     Please visit: [https://signinsolutions.com/compliance-hub](https://signinsolutions.com/compliance-hub)
@@ -27,7 +25,7 @@ info:
   contact:
     name: API Support
     url: "https://signinsolutions.com/signinenterprise"
-    email: support@tractionguest.com
+    email: support@signinsolutions.com
 servers:
   - url: "{domain}"
     variables:
